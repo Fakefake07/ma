@@ -1,0 +1,81 @@
+MVP(D^2+4)y=sec(2x)
+syms m x C1 C2
+
+% Auxiliary equation
+aux_eqn = m^2 + 4 == 0;
+roots_m = solve(aux_eqn, m);
+
+disp('Roots of auxiliary equation:')
+disp(roots_m)
+
+% Complementary Function
+if isreal(roots_m(1)) && roots_m(1) ~= roots_m(2)
+    CF = C1*exp(roots_m(1)*x) + C2*exp(roots_m(2)*x);
+elseif isreal(roots_m(1)) && roots_m(1) == roots_m(2)
+    CF = (C1 + C2*x)*exp(roots_m(1)*x);
+else
+    alpha = real(roots_m(1));
+    beta = imag(roots_m(1));
+    CF = exp(alpha*x)*(C1*cos(beta*x) + C2*sin(beta*x));
+end
+
+disp('Complementary Function (C.F.) = ')
+disp(CF)
+
+% Wronskian method
+f1 = cos(2*x);
+f2 = sin(2*x);
+
+f1p = diff(f1, x);
+f2p = diff(f2, x);
+
+W = simplify(det([f1 f2; f1p f2p]));
+disp('Wronskian W = ')
+disp(W)
+
+R = sec(2*x);
+
+P = -int(simplify(f2*R/W), x);
+Q = int(simplify(f1*R/W), x);
+
+yp = simplify(P*f1 + Q*f2);
+
+disp('Particular Integral y_p = ')
+disp(yp)
+
+% General Solution
+y = simplify(CF + yp);
+
+disp('General Solution y = ')
+disp(y)
+
+
+MUC (D ^ 2 - 5D + 4) * y = e ^ (-2x) + 3e ^ (4x) + sin(3x) + x ^ 2 + 2x - 3
+syms x m c1 c2
+
+% Auxiliary equation
+eqn = m^2 - 5*m + 4 == 0;
+roots_m = solve(eqn, m);
+
+% Complementary Function (CF)
+CF = c1*exp(roots_m(1)*x) + c2*exp(roots_m(2)*x);
+
+% Particular Integrals (PI)
+
+% PI1: e^(-2x)
+PI1 = exp(-2*x)/( (-2)^2 - 5*(-2) + 4 );
+
+% PI2: 3e^(4x)  (repeated root → multiply by x)
+PI2 = x*(3*exp(4*x))/( (2*4 - 5) );
+
+% PI3: sin(3x)
+PI3 = (15*cos(3*x) - 13*sin(3*x)) / ( (-5)^2 + (15)^2 );
+
+% PI4: x^2 + 2x - 3
+PI4 = (1/4)*(x^2 + 2*x - 3) + (5/16)*(2*x + 2) + (21/64)*2;
+
+% General Solution
+y = simplify(CF + PI1 + PI2 + PI3 + PI4);
+
+disp('General Solution y = ')
+disp(y)
